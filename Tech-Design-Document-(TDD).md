@@ -79,7 +79,7 @@ The technical risks of a game are all the difficulties and complications that th
 # External Tools to Develop
 
 - Coding: Visual Studio 2019.
-- Art and design: Maya, Adobe Photoshop 2020, Paint, Substance Suite, Blender, 3Ds Max, Mixamo.
+- Art and design: Maya, Adobe Photoshop 2020, Paint, Substance Suite, Blender, 3Ds Max, Mixamo, Ableton
 - Task management: HacknPlan.
 - Project sharing and management: Google Drive, Discord.
 - Version Controlling: Git/Github
