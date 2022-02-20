@@ -594,7 +594,7 @@ We will use Github Actions as our Continuous Integration and Continuous Delivery
 
 ### Textures/Sprites
 - Format: .png
-- Size: Depending on the use-case but always the smallest size possible while maintaining a good resolution
+- Size:Between 512p to 1080p
 
 ### 3D Models
 - Format: .fbx
