@@ -1,4 +1,5 @@
 # Tech design document
+
 **Game**<br>
 **Chamfer Studios**<br>
 **2/19/2022**<br>
@@ -6,42 +7,44 @@
 
 # Index
 
-* [Introduction](#Introduction)
-* [Technical Goals](#Technical-Goals)
-* [Technical Risks and Alternatives](#Technical-Risks-and-Alternatives)
-* [External Tools to Develop](#External-Tools-to-Develop)
-* [Code Style C++ Guidelines](#Code-Style-C++-Guidelines)
-    * [Just-a-glance Guideline](#Just-a-Glance-Guideline)
-    * [1. Naming Conventions](#1-Naming-Conventions)
-    * [2. Variables](#2-Variables)
-    * [3. Loops](#3-Loops)
-    * [4. Conditionals](#4-Conditionals)
-    * [5. Classes and Structs](#5-Classes-and-Structs)
-    * [6. XML](#6-XML)
-    * [7. JSON](#7-JSON)
-    * [8. Files and Directories Naming Conventions](#8-Files-and-Directories-Naming-Conventions)
-* [Version Control Conventions](#Version-Control-Conventions)
-    *[Commits](#Commits)
-    *[Branches](#Branches)
-    *[Pull Requests](#Pull-Requests)
-    *[GitHub Issues](#GitHub-Issues)
-* [Code Reviews](#Code-Reviews)
-* [Performance Budgets](#Performance-Budgets)
-* [Hardware and Software Requirements](#Hardware-and-Software-Requirements)
-* [Data Organization](#Data-Organization)
-    * [Data Layout](#Data-Layout)
-    * [Data Sharing](#Data-Sharing)
-        * [Build Delivery Method](#Build-Delivery-Method)
-* [Assets](#Assets)
-    * [General Asset Specifications](#General-Asset-Specifications)
-        * [Textures/Sprites](#Textures/Sprites)
-        * [3D Models](#3D-Models)
-        * [Videos](#Videos)
-        * [Audio](#Audio)
-        * [Scripting](#Scripting)
-* [External libraries](#External-Libraries)
+- [Tech design document](#tech-design-document)
+- [Index](#index)
+- [Introduction](#introduction)
+- [Technical Goals](#technical-goals)
+- [Technical Risks and Alternatives](#technical-risks-and-alternatives)
+- [External Tools to Develop](#external-tools-to-develop)
+- [Code Style C++ Guidelines](#code-style-c-guidelines)
+  - [Just-a-Glance Guideline](#just-a-glance-guideline)
+  - [1. Naming Conventions](#1-naming-conventions)
+  - [2. Variables](#2-variables)
+  - [3. Loops](#3-loops)
+  - [4. Conditionals](#4-conditionals)
+  - [5. Classes and Structs](#5-classes-and-structs)
+  - [6. XML](#6-xml)
+  - [7. JSON](#7-json)
+  - [8. Files and Directories Naming Conventions](#8-files-and-directories-naming-conventions)
+- [Version Control Conventions](#version-control-conventions)
+  - [Commits](#commits)
+  - [Branches](#branches)
+  - [Pull Requests](#pull-requests)
+  - [GitHub Issues](#github-issues)
+- [Code Reviews](#code-reviews)
+- [Performance Budgets](#performance-budgets)
+- [Hardware and Software Requirements](#hardware-and-software-requirements)
+- [Data Organization](#data-organization)
+  - [Data Layout](#data-layout)
+  - [Data Sharing](#data-sharing)
+    - [Build Delivery Method](#build-delivery-method)
+- [Assets](#assets)
+  - [General asset specifications](#general-asset-specifications)
+    - [Textures/Sprites](#texturessprites)
+    - [3D Models](#3d-models)
+    - [Videos](#videos)
+    - [Audio](#audio)
+    - [Scripting](#scripting)
+- [External Libraries](#external-libraries)
 
-***
+---
 
 # Introduction
 
@@ -88,33 +91,34 @@ The technical risks of a game are all the difficulties and complications that th
 This table lists some main coding conventions rules the team will follow when developing the project.<br>
 More specific questions and extended explanations will be written below.
 
-Code element | Convention | Example
---- | :---: | ---
-Macros | ALL_CAPS | `#define MIN(a,b) (((a)<(b))?(a):(b))`
-Defines | ALL_CAPS | `#define PLATFORM_DESKTOP`
-Constants | lowerCase | `const int maxValue = 8`
-Struct | TitleCase | `struct Texture2D`
-Struct members |lowerCase | `texture.id`
-Enum | TitleCase | `TextureFormat`
-Enum members | ALL_CAPS | `UNCOMPRESSED_R8G8B8`
-Functions | TitleCase or prefixTitleCase | `InitWindow()`
-Variables | lowerCase | `screenWidth`
-Local variables | lowerCase | `playerPosition`
-Global variables | lowerCase | `fullscreen`
-Operators | value1*value2 | `int product = value*6;`
-Operators | value1/value2 | `int division = value/4;`
-Operators | value1 + value2 | `int sum = value + 10;`
-Operators | value1 - value2 | `int res = value - 5;`
-Pointers | MyType* pointer | `Texture2D* array;`
-float values | always x.xf | `float value = 10.0f`
-Ternary Operator | (condition)? result1 : result2 | `printf("Value is 0: %s", (value == 0)? "yes" : "no");`
+| Code element     |           Convention           | Example                                                 |
+| ---------------- | :----------------------------: | ------------------------------------------------------- |
+| Macros           |            ALL_CAPS            | `#define MIN(a,b) (((a)<(b))?(a):(b))`                  |
+| Defines          |            ALL_CAPS            | `#define PLATFORM_DESKTOP`                              |
+| Constants        |           lowerCase            | `const int maxValue = 8`                                |
+| Struct           |           TitleCase            | `struct Texture2D`                                      |
+| Struct members   |           lowerCase            | `texture.id`                                            |
+| Enum             |           TitleCase            | `TextureFormat`                                         |
+| Enum members     |            ALL_CAPS            | `UNCOMPRESSED_R8G8B8`                                   |
+| Functions        |  TitleCase or prefixTitleCase  | `InitWindow()`                                          |
+| Variables        |           lowerCase            | `screenWidth`                                           |
+| Local variables  |           lowerCase            | `playerPosition`                                        |
+| Global variables |           lowerCase            | `fullscreen`                                            |
+| Operators        |         value1\*value2         | `int product = value*6;`                                |
+| Operators        |         value1/value2          | `int division = value/4;`                               |
+| Operators        |        value1 + value2         | `int sum = value + 10;`                                 |
+| Operators        |        value1 - value2         | `int res = value - 5;`                                  |
+| Pointers         |        MyType\* pointer        | `Texture2D* array;`                                     |
+| float values     |          always x.xf           | `float value = 10.0f`                                   |
+| Ternary Operator | (condition)? result1 : result2 | `printf("Value is 0: %s", (value == 0)? "yes" : "no");` |
 
 The curly braces need to be in Aliman style.
+
 ```c
 int main(int argc, char *argv[])
 {
     ...
-    while (x == y) 
+    while (x == y)
     {
         something();
         somethingelse();
@@ -129,6 +133,7 @@ int main(int argc, char *argv[])
     ...
 }
 ```
+
 When proposing new functions, please try to use a clear naming for function-name and functions-parameters, in case of doubt, open an issue for discussion.
 
 ## 1. Naming Conventions
@@ -137,106 +142,132 @@ When proposing new functions, please try to use a clear naming for function-name
 - Use Get/Set to get or set variables, do not use synonyms.
 - Names must never have dual meaning, to ensure all concepts are represented uniquely.
 
-
 **Variables**: must be in camel case, starting with lower case.
 
-- Single name: 
+- Single name:
+
 ```
 speed
 ```
+
 - Compound name:
+
 ```
 cameraShake
 ```
+
 - Temporal variables (only used in a few lines of code) should have short names, whilst long-term variables (used multiple times along the code) can have long names.
 - Temporal variable:
+
 ```
 m
 ```
+
 - Long-term variable:
+
 ```
 cameraShake
 ```
+
 - Generic variables: should have the same name as their type.
+
 ```
 void SetState(PlayerState* playerState)
 ```
 
 **Enums**: Must be all uppercase using underscore to separate words and singular.
+
 ```
 PLAYER_STATE_MACHINE
 ```
+
 - Enums items: must start with the name of the enum, followed by the name of the item. The name of the item must be in uppercase.
+
 ```
 STATE_IDLE
 ```
+
 ```
 STATE_TURN_RIGHT
 ```
+
 - If the name of the enum is long and composed, the elements can start with a shortening of the enum, followed by the name of the item. The name of the item must be in uppercase.
+
 ```
 PSM_IDLE
 ```
+
 ```
 PSM_TURN_RIGHT
 ```
 
 - When creating a variable of the type enum, call it as the enum.
+
 ```
 PLAYER_STATE playerState;
 ```
 
 - When referring to an enum item, simply write its name.
+
 ```
 playerState = PLAYER_STATE_IDLE`
 ```
 
 **Constants**: Must be all uppercase using underscore to separate words.
+
 - Also applies to define variables
 
 ```
 MOVEMENT_SPEED
 ```
 
-**Functions and methods**: 
+**Functions and methods**:
+
 - Must be a short explanation of what the function or method does and must be written in mixed cade starting with uppercase
+
 ```
 LoadMap()
 ```
+
 - Keep in mind the object the function or method is referred to is implicit and should be avoided in the function or method.
+
 ```
 player.GetState();
 ```
 
 - Names representing a collection of numbers must be in plural
+
 ```
 int values[];
 ```
 
 - Bool variables should use a prefix
+
 ```
 bool isSet, isVisible, isOpen;
 ```
 
 File content must be kept within 160 columns. If you need more columns split the code into 2 or more lines. Keep it easy to read.
+
 - You can break:
   - After a comma
   - After an operator
-Align the new line with the beginning of the expression on the previous line.
+    Align the new line with the beginning of the expression on the previous line.
 
 ```
 for (int table = 0; table < nTables;
      table += tableStep) {
 ```
+
 ```
 if ((c1.type == COLLIDER_ARROW && c2.type == COLLIDER_IMP) ||
     (c1.type == COLLIDER_ARROW && c2.type == COLLIDER_IMP))
 ```
 
-
-
 **Includes**:
+
 - Should be grouped by their hierarchical position in the system with low levels files first. Leave an empty line between groups of include statements.
+
 ```
 #include <iostream>
 
@@ -246,72 +277,91 @@ if ((c1.type == COLLIDER_ARROW && c2.type == COLLIDER_IMP) ||
 #include “player.h”
 ```
 
-
 **Iterator variables**:
+
 - If the variable is a number, use i, (and j, k for nested loops):
 
 ```
 for (int i = 0; i < points; ++i)
 ```
+
 ```
 for (int j = 0; j < points; ++j)
 ```
 
-
 - Else, use the standard naming convention:
+
 ```
 for (pugi::node animationsNode = node.child(“animation”); animationsNode;
      animationsNode.next_sibling(“animation”))
 ```
+
 **Number variables**:
+
 - If iterators, increase/decrease them using ++variable/--variable.
+
 ```
 ++i
 ```
 
 - Else, increase/decrease them using variable++/variable--.
-```  
+
+```
 speed++
 ```
 
 **Whitespace**:
+
 - Use space to improve readability. Add space between operators and operands, commas, semicolons, and colons. Add space on the outside of parentheses and brackets.
+
 ```
 a = (b + c) * d
 ```
+
 ```
 while (true)
 ```
+
 ```
 doSomething(a, b, c, d)
 ```
+
 ```
 for (i = 0; i < 10; i++)
 ```
 
 - Same applies to functions/methods and initialization of variables
+
 ```
 App->render->DrawQuad({ 1000, 10, 3, 13 }, 255, 255, 255, 255);
 ```
+
 ```
 SDL_Rect rect{ 1, 1, 1, 1 }
 ```
+
 ```
 GetProperty("Draw", false)
 ```
 
 **Parentheses**:
+
 - In compound arithmetic expressions add parentheses, even if they don’t change the order of operations.
+
 ```
 a = (b * c) + (d / e) - (f % g)
 ```
+
 - In Boolean expressions, you should add parentheses around sub-expressions.
+
 ```
 if ((x + (2 * y) > z) || (p < q))
 ```
 
 **Between Lines**:
+
 - Add one blank line between each logical block of code.
+
 ```
 Matrix4x4 matrix = new Matrix4x4();
 
@@ -328,13 +378,15 @@ multiply(matrix);
 
 **Comments**:
 
-- Put a descriptive comment before a logical block of code. Use // comments rather than	/* ... */ comments.
+- Put a descriptive comment before a logical block of code. Use // comments rather than /_ ... _/ comments.
+
 ```
 // do X
 ...
 ```
 
 - In variables comments use // in the same line.
+
 ```
 int player //Player x coordinate
 ```
@@ -342,27 +394,36 @@ int player //Player x coordinate
 ## 2. Variables
 
 - Never use magic numbers!
+
 ```
 speed = MAX_SPEED
 ```
+
 ```
 speed = maxSpeed
 ```
+
 - If there is more than one variable of the same type, declare them in the same line.
+
 ```
 int i, j, k, l
 ```
 
 - After its declaration, always initialize them.
-	- Pointers must be initialized with default nullptr (over NULL).
+  - Pointers must be initialized with default nullptr (over NULL).
+
 ```
 char* name = nullptr
 ```
+
 - Floating numbers must be initialized with default 0.0f.
+
 ```
 float speed = 0.0f
 ```
+
 - Integer and unsigned integer numbers must be initialized with default 0.
+
 ```
 int childs = 0
 ```
@@ -376,14 +437,19 @@ bool isChild = true
 - Minimize the use of global variables.
 
 **Pointers and references**:
+
 - should have their reference symbol next to the type rather than to the name.
+
 ```
 char* name = nullptr`
 ```
+
 **Classes**:
+
 - It is preferred to use private (or protected) variables and access functions instead of public variables, which violate the encapsulation concept (hiding information).
 
 **Structs**:
+
 - It is preferred to use global variables.
 
 ## 3. Loops
@@ -391,7 +457,8 @@ char* name = nullptr`
 - do-while loops can be avoided.
 - Only use breaks and continue if they give higher readability.
 
-**Infinite loops**: 
+**Infinite loops**:
+
 - Use the while(true) form
 
 ```
@@ -401,20 +468,24 @@ while (true)
 ## 4. Conditionals
 
 - If: when using ifs avoid the use of operators whenever possible.
+
 ```
 if (isOpen) {}
 ```
+
 ```
 if (!isOpen) {}
 ```
 
 - The conditional should be put on a separate line.
+
 ```
 if (isOpen)
 	Close()
 ```
 
 - When working with booleans, put their true form in the if-part and leave the negative one for the else-part.
+
 ```
 if (isOpen)
 	Close()
@@ -423,12 +494,14 @@ else
 ```
 
 - If there is only one sentence after the if-else statement, don’t use brackets.
+
 ```
 if (isOpen)
 	Close()
 else
 	Open()
 ```
+
 ```
 if (isHit)
 {
@@ -441,9 +514,11 @@ else if (!isHit) {}
 ```
 
 ## 5. Classes and Structs
+
 Use a struct when the class is essentially a data structure.
 
 - Class elements must be written in this order
+
 ```
 Class SomeClass
 {
@@ -458,7 +533,7 @@ private:
 public:
 	public variables
 
-private: 
+private:
         private variables
 };
 ```
@@ -473,6 +548,7 @@ private:
 - XML data structure
 
 Animations:
+
 ```
 <animations>
 	<idle speed=“10” loop=“1”>
@@ -483,6 +559,7 @@ Animations:
 ```
 
 Map types:
+
 ```
 <map type="0">
 	<rooms>
@@ -512,56 +589,59 @@ Map types:
 </map>
 
 ```
- ## 7. JSON
- For the JSON files we will format them in the following convention:
- - Format JSON files to be human-readable.
- - Use a tab for indentation or 4 spaces.
- - Use one space after the name-separator (:)
- - Follow the formal JSON conventions. Wrap strings in double (not single) quotes. Numbers and other data types without quotes.
- - Sample files may have their keys ordered if that makes the file easier to understand. Automatic reformatting tools preserve the order of keys.
- ```
+
+## 7. JSON
+
+For the JSON files we will format them in the following convention:
+
+- Format JSON files to be human-readable.
+- Use a tab for indentation or 4 spaces.
+- Use one space after the name-separator (:)
+- Follow the formal JSON conventions. Wrap strings in double (not single) quotes. Numbers and other data types without quotes.
+- Sample files may have their keys ordered if that makes the file easier to understand. Automatic reformatting tools preserve the order of keys.
+
+```
 {
-  "Engine": {
-    "Authors": "Alejandro Avila & Bosco Barber",
-    "Organization": "Ko-Fi Studios",
-    "Title": "Ko-Fi Engine",
-    "MaxFPS": 60
-  },
-  "Window": {
-    "Width": 1024,
-    "Height": 768,
-    "Scale": 1,
-    "Fullscreen": false,
-    "FullscreenDesktop": false,
-    "Resizable": true,
-    "Borderless": false,
-    "Title": "Ko-Fi Engine",
-    "Icon": "Assets/Icons/icon.bmp"
-  },
-  "Renderer3D": {
-    "Vsync": true
-  },
-  "Camera": null,
-  "Input": null,
-  "Editor": null,
-  "SceneManager": null,
-  "ModelLoader": null,
-  "ViewportFrameBuffer": null
+ "Engine": {
+   "Authors": "Alejandro Avila & Bosco Barber",
+   "Organization": "Ko-Fi Studios",
+   "Title": "Ko-Fi Engine",
+   "MaxFPS": 60
+ },
+ "Window": {
+   "Width": 1024,
+   "Height": 768,
+   "Scale": 1,
+   "Fullscreen": false,
+   "FullscreenDesktop": false,
+   "Resizable": true,
+   "Borderless": false,
+   "Title": "Ko-Fi Engine",
+   "Icon": "Assets/Icons/icon.bmp"
+ },
+ "Renderer3D": {
+   "Vsync": true
+ },
+ "Camera": null,
+ "Input": null,
+ "Editor": null,
+ "SceneManager": null,
+ "ModelLoader": null,
+ "ViewportFrameBuffer": null
 }
 
 ```
- 
- ## 8. Files and Directories Naming Conventions
- 
-  - Directories are named using `TitleCase` : `Assets/Audio/Music`
-  
-  - Files are named using `snake_case`: `main_title.png`
-  
-  _NOTE: Spaces and special characters are avoided in the files/dir naming_
-  
 
+## 8. Files and Directories Naming Conventions
+
+- Directories are named using `TitleCase` : `Assets/Audio/Music`
+
+- Files are named using `snake_case`: `main_title.png`
+
+_NOTE: Spaces and special characters are avoided in the files/dir naming_
 
 # Version Control Conventions
+
 ## Commits
 
 A commit should have changes of the same topic. Even if we have changed multiple files that contain different topics, instead of committing all files, we must group changes into topics and then do the required commits of the needed files.
@@ -570,12 +650,15 @@ It is advisable to commit often so that we have more control over what has been 
 Good commit messages and bodies are a must, the bodies must be under 80 words.
 
 ## Branches
+
 During all the development we will use branches in order to keep the code separated and handle possible conflicts. The branch structure used in the project will be(in order of importance):
+
 - Master Branch: used only for release states of the project.
 - Development Branch: Main branch during development all completed features will go here. When the project is ready to be released the development branch content will go to the master branch.
 - Feature Branches: Here we can have as many branches as needed. One for each feature we are working on. This is where developers should be working 99% of the time. Each member of the team will code its feature here and then we will merge it with the development branch.
 
 ## Pull Requests
+
 We won’t push, merge or rebase directly to the development or master branch. We will need to do so by using a Pull Request. We will have a member of the team with the role of the revisor (Same as QA) who will ensure that the changes work properly and everything is in order before performing the push, merge or rebase.
 
 ## GitHub Issues
@@ -583,11 +666,13 @@ We won’t push, merge or rebase directly to the development or master branch. W
 We will track bugs, problems and any other type of issue using GitHub Issues, we need to be keeping an eye on this section in order to fix the necessary issue as fast as possible.
 
 # Code Reviews
+
 The main goal of code reviews is that the quality of the code is improving over time. When reviewing a code, while it assures that everything is correct, it also helps to understand the code better. In this section, the conventions (or programs) that the team uses to review code are described.
 
 We will have a member of the team
 
 # Performance Budgets
+
 As with money, a game also has performance limitations. These can go from hardware limitations to software. This performance budget is not perfect, since it can change as the game progresses. Its purpose is to give the developers a general idea of what the game may look/be like at the end of the production. It also helps to get a realistic expectation of the final result.
 
 - Game resolution: 1280x720px@60fps, support for windowed mode and fullscreen<br>
@@ -600,18 +685,17 @@ As with money, a game also has performance limitations. These can go from hardwa
 
 The game is expected to work on any computer with the minimum requirements defined down below. There is no needed external software to run the game, just the operative system.
 
-
 # Hardware and Software Requirements
 
 **UPC CITM Computers**<br>
 
-| Hardware | Recommended requirements | Minimum requirements |
-|:--|:--|:--|
-| CPU | Intel Core i7-2720QM @ 2.2GHz ( 8 CPUs) | Intel Core i3 |
-| GPU | nVidia 4200M | Integred |
-| Free RAM | 100 MB | 100 MB |
-| Free disk space | 200 MB | 200 MB |
-| SO | Windows 10 | Windows 10 |
+| Hardware        | Recommended requirements                | Minimum requirements |
+| :-------------- | :-------------------------------------- | :------------------- |
+| CPU             | Intel Core i7-2720QM @ 2.2GHz ( 8 CPUs) | Intel Core i3        |
+| GPU             | nVidia 4200M                            | Integred             |
+| Free RAM        | 100 MB                                  | 100 MB               |
+| Free disk space | 200 MB                                  | 200 MB               |
+| SO              | Windows 10                              | Windows 10           |
 
 # Data Organization
 
@@ -633,10 +717,12 @@ We will use Github Actions as our Continuous Integration and Continuous Delivery
 ## General asset specifications
 
 ### Textures/Sprites
+
 - Format: .png
 - Size:Between 512p to 1080p
 
 ### 3D Models
+
 - Format: .fbx
 - Textures: embedded
 - Animations: embedded in .fbx or Collada (.dae)
@@ -648,11 +734,15 @@ We will use Github Actions as our Continuous Integration and Continuous Delivery
 - Codec: H.265/HVEC
 
 ### Audio
+
 - FX: .wav
 - SoundTrack: .mp3
 
 ### Scripting
+
 - Format: .cs
 - Language: C#
 
 # External Libraries
+
+**To be determined**
