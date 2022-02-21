@@ -19,7 +19,7 @@
     * [5. Classes and Structs](#5-Classes-and-Structs)
     * [6. XML](#6-XML)
     * [7. JSON](#7-JSON)
-    * [9. Files and Directories Naming Conventions](#9-Files-and-Directories-Naming-Conventions)
+    * [8. Files and Directories Naming Conventions](#8-Files-and-Directories-Naming-Conventions)
 * [Version Control Conventions](#Version-Control-Conventions)
     *[Commits](#Commits)
     *[Branches](#Branches)
