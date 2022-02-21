@@ -510,12 +510,6 @@ Map types:
 
 ```
 
-# UML (Code Organization Overview)
-
-The following UML provides an overview of the structure of the code. However, the UML, such as the rest of this document, is expected to evolve. Later in the development.<br><br>
-![UML](https://user-images.githubusercontent.com/46872250/111029666-29bb3a80-83fe-11eb-955d-103326db4570.png)
-<I>Simple UML for the Game</I>
-
 # Version Control Conventions
 ## Commits
 
