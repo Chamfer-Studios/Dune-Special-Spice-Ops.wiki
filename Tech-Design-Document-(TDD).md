@@ -10,14 +10,16 @@
 * [Technical Goals](#Technical-Goals)
 * [Technical Risks and Alternatives](#Technical-Risks-and-Alternatives)
 * [External Tools to Develop](#External-Tools-to-Develop)
-* [Code Style Guidelines](#Code-Style-Guidelines)
+* [Code Style C++ Guidelines](#Code-Style-C++-Guidelines)
     * [Just-a-glance Guideline](#Just-a-Glance-Guideline)
     * [1. Naming Conventions](#1-Naming-Conventions)
     * [2. Variables](#2-Variables)
     * [3. Loops](#3-Loops)
     * [4. Conditionals](#4-Conditionals)
     * [5. Classes and Structs](#5-Classes-and-Structs)
-    * [XML](#XML)
+    * [6. XML](#6-XML)
+    * [7. JSON](#7-JSON)
+    * [8. XML](#8-XML)
 * [Version Control Conventions](#Version-Control-Conventions)
     *[Commits](#Commits)
     *[Branches](#Branches)
@@ -510,7 +512,7 @@ Map types:
 </map>
 
 ```
- ## 8. JSON
+ ## 7. JSON
  For the JSON files we will format them in the following convention:
  - Format JSON files to be human readable.
  - Use a tab for indentation or 4 spaces.
@@ -549,7 +551,7 @@ Map types:
 
 ```
  
- ## 9. Files and Directories Naming Conventions
+ ## 8. Files and Directories Naming Conventions
  
   - Directories are named using `TitleCase` : `Assets/Audio/Music`
   
