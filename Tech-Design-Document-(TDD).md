@@ -58,9 +58,9 @@ The game is developed unique and exclusively for PC. The project will be develop
 An idea on what are the goals of the game. If there are any innovative technical aspect that has never been done before or if there is an experimental mechanic, they will be explained in this section.
 
 - 3D view: The game levels will be built with 3D models.
-- Multiple character controlled individually, each one with unique skills.
+- Multiple characters are controlled individually, each one with unique skills.
 - Item system for in-game usage or customization.
-- UI system for an successful experience. It will include a minimap.
+- UI system for a successful experience. It will include a minimap.
 - Immersive audio system with a general sound and specific game object sounds. Multiple track playing and fx.
 - Command Issuing.
 - 3D pathfinding
@@ -70,7 +70,7 @@ An idea on what are the goals of the game. If there are any innovative technical
 
 The technical risks of a game are all the difficulties and complications that the team may encounter while developing it. Most of these risks should be followed by a solution or alternative. This gives a feeling of control to the team, especially if one of the stated risks with the solution arises.
 
-- Pathfinding in a non-tile based game.
+- Pathfinding in a non-title based game.
 - AI implementation, more specifically the vision of the enemies on corners.
 
 # External Tools to Develop
@@ -162,7 +162,7 @@ cameraShake
 void SetState(PlayerState* playerState)
 ```
 
-**Enums**: Must be all uppercase using underscore to separate words and in singular.
+**Enums**: Must be all uppercase using underscore to separate words and singular.
 ```
 PLAYER_STATE_MACHINE
 ```
@@ -213,12 +213,12 @@ player.GetState();
 int values[];
 ```
 
-- Bool variables should use the is prefix
+- Bool variables should use a prefix
 ```
 bool isSet, isVisible, isOpen;
 ```
 
-File content must be kept within 160 columns. If you need more columns split the code onto 2 or more lines. Keep in easy to read.
+File content must be kept within 160 columns. If you need more columns split the code into 2 or more lines. Keep it easy to read.
 - You can break:
   - After a comma
   - After an operator
@@ -301,11 +301,11 @@ GetProperty("Draw", false)
 ```
 
 **Parentheses**:
-- In compound arithmetic expressions add parentheses, even if they don’t change order of operations.
+- In compound arithmetic expressions add parentheses, even if they don’t change the order of operations.
 ```
 a = (b * c) + (d / e) - (f % g)
 ```
-- In Boolean expressions you should add parentheses around sub-expressions.
+- In Boolean expressions, you should add parentheses around sub-expressions.
 ```
 if ((x + (2 * y) > z) || (p < q))
 ```
@@ -348,7 +348,7 @@ speed = MAX_SPEED
 ```
 speed = maxSpeed
 ```
-- If there is more than one variable of the same type, declarate them in the same line.
+- If there is more than one variable of the same type, declare them in the same line.
 ```
 int i, j, k, l
 ```
@@ -389,7 +389,7 @@ char* name = nullptr`
 ## 3. Loops
 
 - do-while loops can be avoided.
-- Only use break and continue if they give higher readability.
+- Only use breaks and continue if they give higher readability.
 
 **Infinite loops**: 
 - Use the while(true) form
@@ -514,10 +514,10 @@ Map types:
 ```
  ## 7. JSON
  For the JSON files we will format them in the following convention:
- - Format JSON files to be human readable.
+ - Format JSON files to be human-readable.
  - Use a tab for indentation or 4 spaces.
  - Use one space after the name-separator (:)
- - Follow the formal JSON conventinos. Wrap strings in double (not single) quotes. Numbers and other data types without quotes.
+ - Follow the formal JSON conventions. Wrap strings in double (not single) quotes. Numbers and other data types without quotes.
  - Sample files may have their keys ordered if that makes the file easier to understand. Automatic reformatting tools preserve the order of keys.
  ```
 {
@@ -588,7 +588,7 @@ The main goal of code reviews is that the quality of the code is improving over 
 We will have a member of the team
 
 # Performance Budgets
-As with money, a game also has performance limitations. These can go from hardware limitation to software. This performance budget is not perfect, since it can change as the game progresses. Its purpose is to give the developers a general idea of how the game may look/be like at the end of the production. It also helps to get a realistic expectation of the final result.
+As with money, a game also has performance limitations. These can go from hardware limitations to software. This performance budget is not perfect, since it can change as the game progresses. Its purpose is to give the developers a general idea of what the game may look/be like at the end of the production. It also helps to get a realistic expectation of the final result.
 
 - Game resolution: 1280x720px@60fps, support for windowed mode and fullscreen<br>
 - Maximum memory usage must be under 1 GB (RAM)<br>
@@ -598,7 +598,7 @@ As with money, a game also has performance limitations. These can go from hardwa
 - Game installer with custom game icon, executable properties (metadata)<br>
 - The game must free all the memory when performing the game loop. **NO MEMORY LEAKS!**<br>
 
-The game is expected to work in any computer with the minimum requirements defined down below. There is no needed external software to run the game, just the operative system.
+The game is expected to work on any computer with the minimum requirements defined down below. There is no needed external software to run the game, just the operative system.
 
 
 # Hardware and Software Requirements
@@ -626,7 +626,7 @@ The data will be shared using mainly GitHub for everything project-related and G
 
 ### Build Delivery Method
 
-We will use Github Actions as our Continuous Integration and Continuous Delivery platform. All our buiilds will appear on the release section on github as well as on our GitHub Pages.
+We will use Github Actions as our Continuous Integration and Continuous Delivery platform. All our builds will appear on the release section on GitHub as well as on our GitHub Pages.
 
 # Assets
 
